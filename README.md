@@ -156,8 +156,7 @@ Execute queries to create:
 
 <img src="assets/dashboard.png" width="800"/>
 
-🔗 Live Dashboard:  
-🔗 Live Dashboard:  
+🔗 Live Dashboard:   
 [View Interactive Dashboard](https://lookerstudio.google.com/reporting/f1537e63-ada2-4396-82b4-4bbd5f83704e)
 
 ---
@@ -184,7 +183,3 @@ Execute queries to create:
 ## 👨‍💻 Author
 
 **Abhinav Rajesh**
-
-* B.Tech CSE (Lovely Professional University)
-* Data Engineering | BigQuery | MERN
-* Aspiring to work in Japan 🇯🇵
