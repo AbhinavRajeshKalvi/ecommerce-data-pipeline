@@ -2,14 +2,14 @@
 
 ## 🚀 Overview
 
-This project implements an end-to-end data engineering pipeline that simulates an e-commerce analytics system. It covers data generation, ingestion, transformation, and visualization using modern tools.
+This project implements a fully automated end-to-end data engineering pipeline that simulates an e-commerce analytics system. It covers data generation, incremental ingestion, transformation, and visualization using modern cloud tools.
 
-The pipeline processes transactional data and generates business insights through an interactive dashboard.
+The pipeline can be executed with a single command and automatically updates analytical tables and dashboards.
 
 ---
 
 ## 🧠 Architecture
-w
+
 ```
                 +----------------------+
                 |   Python Script      |
@@ -30,6 +30,7 @@ w
                 | fact_orders          |
                 | user_metrics         |
                 | daily_revenue        |
+                | top_products         |
                 +----------+-----------+
                            |
                            v
@@ -43,8 +44,8 @@ w
 
 ## 🛠️ Tech Stack
 
-* **Python** – Data generation & incremental ingestion
-* **BigQuery** – Data warehouse
+* **Python** – Data generation, incremental ingestion, pipeline automation
+* **BigQuery** – Cloud data warehouse
 * **SQL** – Data transformation & modeling
 * **Looker Studio** – Data visualization
 * **Pandas, Faker** – Synthetic data generation
@@ -62,9 +63,8 @@ ecommerce-data-pipeline/
 │   ├── orders.csv
 │
 ├── data_generator.py
-├── sql/
-│   ├── transformations.sql
-│
+├── assets/
+│   └── dashboard.png
 └── README.md
 ```
 
@@ -81,6 +81,13 @@ ecommerce-data-pipeline/
 
 * New orders are appended on each run
 * Simulates real-world batch data ingestion
+
+### ⚙️ Pipeline Automation
+
+* Automatically creates BigQuery dataset if not exists
+* Uploads CSV data to BigQuery tables using Python client
+* Executes SQL transformations programmatically
+* Runs full pipeline end-to-end with a single command
 
 ### 🧹 Data Quality Checks
 
@@ -111,33 +118,44 @@ ecommerce-data-pipeline/
 ### 1. Install dependencies
 
 ```
-pip install pandas faker
+pip install pandas faker google-cloud-bigquery
 ```
 
-### 2. Generate data
+### 2. Set up credentials
+
+Set environment variable:
+
+**Windows (PowerShell):**
+
+```
+$env:GOOGLE_APPLICATION_CREDENTIALS="path\to\your-key.json"
+```
+
+---
+
+### 3. Run full pipeline
 
 ```
 python data_generator.py
 ```
 
-### 3. Upload CSVs to BigQuery
+This will:
 
-* Create dataset: `ecommerce_dataset`
-* Upload:
+* Generate synthetic data
+* Perform incremental ingestion
+* Upload data to BigQuery
+* Execute SQL transformations
+* Update analytical tables
 
-  * users.csv
-  * products.csv
-  * orders.csv
+---
 
-### 4. Run SQL transformations
+## 🔄 Pipeline Flow
 
-Execute queries to create:
-
-* fact_orders
-* fact_orders_partitioned
-* user_metrics
-* daily_revenue
-* top_products
+1. Generate synthetic data (Python)
+2. Incrementally ingest new data
+3. Upload data to BigQuery
+4. Transform data using SQL
+5. Visualize insights in Looker Studio
 
 ---
 
@@ -156,27 +174,18 @@ Execute queries to create:
 
 <img src="assets/dashboard.png" width="800"/>
 
-🔗 Live Dashboard:   
+🔗 Live Dashboard:
 [View Interactive Dashboard](https://lookerstudio.google.com/reporting/f1537e63-ada2-4396-82b4-4bbd5f83704e)
 
 ---
 
 ## 💡 Key Learnings
 
-* Designed and implemented an end-to-end data pipeline
-* Worked with cloud data warehouse (BigQuery)
+* Designed and automated an end-to-end data pipeline
+* Implemented incremental data ingestion
+* Programmatically managed BigQuery datasets and tables
 * Applied data modeling and partitioning techniques
 * Built analytics layer for business insights
-* Simulated incremental data ingestion
-
----
-
-## 🚀 Future Improvements
-
-* Real-time streaming (Kafka / PubSub)
-* Workflow orchestration (Airflow)
-* Advanced data quality monitoring
-* Deployment as automated pipeline
 
 ---
 
